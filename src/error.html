@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{CODE}} - owain@onl</title>
+<meta name="theme-color" content="#008080">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://owain.onl/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "SCP"; src: url("https://owain.onl/fonts/scp.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "SCP"; src: url("https://owain.onl/fonts/scp-700.woff2") format("woff2"); font-weight: 700; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #008080; }
+body { font: 13.3333px/18px "SCP", monospace; color: #eef2f0; display: flex; flex-direction: column; overflow-x: hidden; }
+main { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0; padding: 30px 12px 50px; flex-wrap: wrap; }
+@media (min-width: 1101px) { .term { margin: -170px 0 0 0; } .ff { margin: 150px 0 0 22px; } }
+.win { background: #000; border: 2px solid #000; box-shadow: inset 0 0 0 2px #008080; }
+.win.focus { box-shadow: inset 0 0 0 2px #fff; }
+pre { font-size: 17px; line-height: 23px; font-family: inherit; white-space: pre; padding: 20px 19px 14px; overflow: hidden; }
+.term { width: 600px; min-height: 340px; }
+.ff { width: 700px; min-height: 440px; }
+.term pre { white-space: pre-wrap; word-break: break-all; }
+b { font-weight: 700; }
+.c { color: #38ebff; } .k { color: #297bcd; } .lg { color: #1cbffb; } .r { color: #d93434; }
+.sw { display: inline-block; width: 30px; height: 23px; vertical-align: top; }
+.cur { background: #fff; color: #000; animation: b 1s steps(1) infinite; }
+@keyframes b { 50% { background: none; color: inherit; } }
+a { color: inherit; text-decoration: none; }
+a:hover { background: #eef2f0; color: #000; }
+html { --z: 1; } main, #bar { zoom: var(--z); }
+@media (min-width: 1500px) { html { --z: 1.15; } } @media (min-width: 1800px) { html { --z: 1.35; } } @media (min-width: 2400px) { html { --z: 1.8; } } @media (min-width: 3200px) { html { --z: 2.4; } }
+#bar { position: fixed; left: calc(10.69vw / var(--z)); bottom: 2px; height: 25px; background: #000; color: #fff; display: flex; align-items: center; padding-right: 27px; white-space: pre; }
+#bar i { font-style: normal; display: inline-block; width: 20px; text-align: center; line-height: 25px; }
+#bar i.on { background: #000088; }
+@media (max-width: 1360px) { html { --z: .85; } }
+@media (max-width: 1100px) { main { gap: 12px; } .term, .ff { width: min(590px, 100%); margin: 0; } pre { white-space: pre-wrap; } #bar { display: none; } }
+</style>
+</head><body>
+<main>
+<div class="win term focus"><pre>~ $ cd {{PATH}}
+/home/owain/.local/bin/oksh: cd: {{PATH}} - {{ERR}}
+~ $ curl -sI {{URL}} | head -1
+HTTP/2 {{CODE}}
+~ $ <a href="https://owain.onl/">cd ~</a><span class="cur"> </span></pre></div>
+<div class="win ff"><pre><span class="lg">                 </span><b class="c">owain</b>@<b class="c">onl</b>
+<span class="lg">     /\ /\       </span><span class="k">---------</span>
+<span class="lg">    // \  \      </span><b class="c">Error</b> -> <span class="r">{{CODE}} {{MSG}}</span>
+<span class="lg">   //   \  \     </span><b class="c">Host</b> -> {{HOST}}
+<span class="lg">  ///    \  \    </span><b class="c">Path</b> -> {{PATH}}
+<span class="lg">  //      \  \   </span><b class="c">Uptime</b> -> {{UPTIME}}
+<span class="lg">           \     </span><b class="c">WM</b> -> dwl (Wayland)
+<span class="lg">                 </span><b class="c">Home</b> -> <a href="https://owain.onl/">owain.onl</a>
+
+<span class="lg">                 </span><i class="sw" style="background:#000"></i><i class="sw" style="background:#a32929"></i><i class="sw" style="background:#337a3a"></i><i class="sw" style="background:#bd8c2b"></i><i class="sw" style="background:#000088"></i><i class="sw" style="background:#7d25ba"></i><i class="sw" style="background:#3399ff"></i><i class="sw" style="background:#aaa"></i>
+<span class="lg">                 </span><i class="sw" style="background:#292929"></i><i class="sw" style="background:#d93434"></i><i class="sw" style="background:#439c4c"></i><i class="sw" style="background:#e6c600"></i><i class="sw" style="background:#3939e6"></i><i class="sw" style="background:#c738ff"></i><i class="sw" style="background:#38ebff"></i><i class="sw" style="background:#fff"></i></pre></div>
+</main>
+<div id="bar"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i> | {{TIME}} | RAM 4% | VOL 40% | BRI 100% | BAT 61%</div>
+</body></html>

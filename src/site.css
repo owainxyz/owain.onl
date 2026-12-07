@@ -1,0 +1,244 @@
+@font-face {
+  font-family: "SCP";
+  src: url("/fonts/scp.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "SCP";
+  src: url("/fonts/scp-700.woff2") format("woff2");
+  font-weight: 700;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #008080;
+}
+body {
+  font:
+    13.3333px/18px "SCP",
+    monospace;
+  color: #eef2f0;
+  font-kerning: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+#kbd {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1366px;
+  height: 768px;
+  transform-origin: 0 0;
+  background: #008080;
+}
+.win {
+  position: absolute;
+  background: #000;
+  border: 2px solid #000;
+  box-shadow: inset 0 0 0 2px #008080;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.win.focus {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.win.gone,
+.win.off {
+  display: none;
+}
+.win pre {
+  font: inherit;
+  white-space: pre;
+  position: absolute;
+  inset: 2px;
+  overflow: hidden;
+}
+.term pre {
+  padding: 20px 4px 12px 19px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+#vim pre,
+.yazi pre,
+.term.fg pre {
+  padding: 12px 18px;
+}
+.term.fg pre {
+  white-space: pre;
+  word-break: normal;
+}
+.topw pre {
+  padding: 12px 18px;
+  font-size: 15px;
+  line-height: 21px;
+}
+b {
+  font-weight: 700;
+}
+.c {
+  color: #38ebff;
+}
+.k {
+  color: #297bcd;
+}
+.lg {
+  color: #1cbffb;
+}
+.gr {
+  color: #43a04c;
+}
+.t {
+  color: #292ec0;
+}
+.e {
+  color: #5cd3f5;
+}
+.dir {
+  color: #3939e6;
+  font-weight: 700;
+}
+.ln {
+  color: #38ebff;
+}
+.sw {
+  display: inline-block;
+  width: 24px;
+  height: 18px;
+  vertical-align: top;
+}
+.hd {
+  background: #fff;
+  color: #000;
+}
+.dim {
+  color: #aaa;
+}
+.yp {
+  background: #292929;
+}
+.ym {
+  background: #38ebff;
+  color: #000;
+  font-weight: 700;
+}
+#rofi {
+  position: absolute;
+  left: 435px;
+  top: 190px;
+  width: 496px;
+  background: #000;
+  border: 2px solid #000;
+  box-shadow: inset 0 0 0 2px #fff;
+  z-index: 99999;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#rofi[hidden] {
+  display: none;
+}
+#rofi pre {
+  font: inherit;
+  white-space: pre;
+  padding: 14px 18px;
+}
+#rofi .sel,
+#rofi .sel .dim {
+  background: #000088;
+  color: #fff;
+}
+#rofi [data-r] {
+  cursor: pointer;
+}
+.yazi [data-y] {
+  cursor: pointer;
+}
+.cur {
+  box-shadow: inset 0 0 0 1px #fff;
+}
+.focus .cur,
+#rofi .cur {
+  box-shadow: inset 0 -2px 0 #fff;
+}
+.blink .focus .cur,
+.blink #rofi .cur {
+  box-shadow: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+a:hover {
+  background: #eef2f0;
+  color: #000;
+}
+#bar {
+  position: absolute;
+  left: 146px;
+  top: 741px;
+  height: 25px;
+  background: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding-right: 27px;
+  white-space: pre;
+  z-index: 9999;
+}
+#tags b {
+  display: inline-block;
+  width: 20px;
+  height: 25px;
+  line-height: 25px;
+  text-align: center;
+  font-weight: 400;
+  cursor: pointer;
+}
+#tags b.on {
+  background: #000088;
+}
+#tags b:hover {
+  background: #fff;
+  color: #000;
+}
+::selection {
+  background: #fff;
+  color: #000;
+}
+#boot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000000;
+  image-rendering: pixelated;
+  cursor: default;
+}
+html.booting,
+html.booting body,
+html.booting #stage {
+  background: #000;
+}
+html.booting #stage > * {
+  visibility: hidden;
+}
+html.nowin .win,
+html.nowin #bar {
+  visibility: hidden;
+}
